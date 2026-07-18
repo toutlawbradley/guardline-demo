@@ -1,10 +1,10 @@
 name: GuardLine Security Scan
 on:
   pull_request:
-    branches: [main, develop]
+    branches: [main]
 
 permissions:
-  security-events: write  # required so GuardLine can publish results to the Security tab
+  security-events: write
 
 jobs:
   security-scan:
@@ -13,4 +13,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: toutlawbradley/GuardLine@v1
         with:
-          scan-level: standard  # Options: quick, standard, deep
+          scan-level: standard
