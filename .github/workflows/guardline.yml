@@ -1,0 +1,16 @@
+name: GuardLine Security Scan
+on:
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  security-events: write  # required so GuardLine can publish results to the Security tab
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: toutlawbradley/GuardLine@v1
+        with:
+          scan-level: standard  # Options: quick, standard, deep
